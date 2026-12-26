@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GedBarh | Connect Beyond Boundaries</title>
+
+    <meta name="description" content="GedBarh is a modern messaging platform designed to bring people closer through meaningful conversations.">
+
+    <meta name="theme-color" content="#168AC5">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">G</div>
+            <div class="brand-name">Ged<span>Barh</span></div>
+        </div>
+
+        <button class="new-chat-btn" id="new-chat-btn">
+            <span>＋</span> New Conversation
+        </button>
+
+        <nav class="main-navigation">
+
+            <p class="nav-label">WORKSPACE</p>
+
+            <button class="nav-item active" data-view="messages">
+                <span>▤</span> Messages
+                <span class="nav-count" id="unread-count">0</span>
+            </button>
+
+            <button class="nav-item" data-view="contacts">
+                <span>♧</span> Contacts
+            </button>
+
+            <button class="nav-item" data-view="discover">
+                <span>◈</span> Discover
+            </button>
+
+        </nav>
+
+        <div class="conversation-section">
+
+            <div class="conversation-heading">
+                <p class="nav-label">CONVERSATIONS</p>
+                <button id="add-conversation">＋</button>
+            </div>
+
+            <div id="conversation-list">
+                <div class="empty-conversations">
+                    <span>✉</span>
+                    <p>No conversations yet.</p>
+                    <small>Start connecting with people.</small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                Local preview mode
+            </div>
+
+            <button class="profile-button" id="profile-btn">
+                <div class="avatar my-avatar">G</div>
+                <div class="profile-info">
+                    <strong>My Account</strong>
+                    <small>Personal profile</small>
+                </div>
+                <span>•••</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                Ged<span>Barh</span>
+            </div>
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span>/</span>
+                <strong id="breadcrumb-page">Messages</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button" id="settings-btn" title="Settings">⚙</button>
+                <div class="avatar top-avatar">G</div>
+            </div>
+
+        </header>
+
+
+        <!-- MESSAGES VIEW -->
+        <section class="view active" id="messages-view">
+
+            <div class="chat-layout">
+
+                <div class="chat-window">
+
+                    <div class="welcome-screen" id="welcome-screen">
+
+                        <div class="welcome-orb">
+                            <div class="orb-ring ring-one"></div>
+                            <div class="orb-ring ring-two"></div>
+                            <div class="orb-core">G</div>
+                        </div>
+
+                        <p class="eyebrow">WELCOME TO GEDBARH</p>
+
+                        <h1>Connection starts<br>
+                            <span>with a conversation.</span>
+                        </h1>
+
+                        <p class="welcome-description">
+                            Your space for meaningful conversations,
+                            new connections and endless possibilities.
+                        </p>
+
+                        <button class="primary-btn" id="welcome-new-chat">
+                            Start a conversation <span>→</span>
+                        </button>
+
+                        <div class="welcome-footer">
+                            CONNECT BEYOND BOUNDARIES
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTIVE CHAT -->
+                    <div class="active-chat hidden" id="active-chat">
+
+                        <div class="chat-header">
+
+                            <div class="chat-person">
+                                <div class="avatar" id="chat-avatar">G</div>
+                                <div>
+                                    <h3 id="chat-name">Contact</h3>
+                                    <small id="chat-status">Connected</small>
+                                </div>
+                            </div>
+
+                            <div class="chat-actions">
+                                <button class="icon-button">⌕</button>
+                                <button class="icon-button">•••</button>
+                            </div>
+
+                        </div>
+
+                        <div class="messages-area" id="messages-area"></div>
+
+                        <div class="message-composer">
+
+                            <button class="composer-icon" title="Attach">＋</button>
+
+                            <input
+                                type="text"
+                                id="message-input"
+                                placeholder="Write a message..."
+                                autocomplete="off"
+                            >
+
+                            <button class="send-btn" id="send-btn">
+                                ↑
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMATION PANEL -->
+                <aside class="info-panel">
+
+                    <div class="info-heading">
+                        <p class="eyebrow">YOUR SPACE</p>
+                        <h3>Activity</h3>
+                    </div>
+
+                    <div class="activity-card">
+                        <span class="activity-icon">✉</span>
+                        <div>
+                            <strong id="messages-total">0</strong>
+                            <small>Messages sent</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-card">
+                        <span class="activity-icon">♧</span>
+                        <div>
+                            <strong id="contacts-total">0</strong>
+                            <small>Contacts</small>
+                        </div>
+                    </div>
+
+                    <div class="info-note">
+                        <span>✦</span>
+                        <p>
+                            Every great connection begins
+                            with a simple conversation.
+                        </p>
+                    </div>
+
+                    <div class="info-version">
+                        GEDBARH WEB · VERSION 1.0
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACTS VIEW -->
+        <section class="view other-view" id="contacts-view">
+
+            <div class="view-heading">
+                <div>
+                    <p class="eyebrow">YOUR NETWORK</p>
+                    <h1>Contacts</h1>
+                    <p>Manage the people you connect with.</p>
+                </div>
+
+                <button class="primary-btn" id="add-contact-btn">
+                    ＋ Add Contact
+                </button>
+            </div>
+
+            <div class="contacts-grid" id="contacts-grid"></div>
+
+        </section>
+
+
+        <!-- DISCOVER VIEW -->
+        <section class="view other-view" id="discover-view">
+
+            <div class="view-heading">
+                <div>
+                    <p class="eyebrow">EXPLORE GEDBARH</p>
+                    <h1>Discover</h1>
+                    <p>Explore new ways to connect.</p>
+                </div>
+            </div>
+
+            <div class="discover-card">
+                <div class="discover-symbol">◈</div>
+                <h2>Something new is coming.</h2>
+                <p>
+                    Discover new people and communities
+                    as GedBarh continues to grow.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE VIEW -->
+        <section class="view other-view" id="profile-view">
+
+            <div class="view-heading">
+                <div>
+                    <p class="eyebrow">YOUR IDENTITY</p>
+                    <h1>My Profile</h1>
+                    <p>Manage your personal information.</p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-large-avatar">G</div>
+                <h2>My Account</h2>
+                <p>Welcome to GedBarh.</p>
+                <small>Your profile settings will be available here.</small>
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS VIEW -->
+        <section class="view other-view" id="settings-view">
+
+            <div class="view-heading">
+                <div>
+                    <p class="eyebrow">PERSONALIZE</p>
+                    <h1>Settings</h1>
+                    <p>Manage your GedBarh experience.</p>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h3>Account preferences</h3>
+                <p>Account, privacy and notification settings will appear here.</p>
+            </div>
+
+        </section>
+
+
+        <footer class="workspace-footer">
+            <span>© 2026 GedBarh</span>
+            <span>CONNECT BEYOND BOUNDARIES.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD CONTACT MODAL -->
+<div class="modal-overlay hidden" id="contact-modal">
+
+    <div class="modal">
+
+        <button class="modal-close" id="close-modal">×</button>
+
+        <p class="eyebrow">BUILD YOUR NETWORK</p>
+        <h2>New Contact</h2>
+        <p>Add someone to your GedBarh network.</p>
+
+        <label for="contact-name">Full name</label>
+
+        <input
+            type="text"
+            id="contact-name"
+            placeholder="Enter contact name"
+        >
+
+        <label for="contact-initial">Profile initial</label>
+
+        <input
+            type="text"
+            id="contact-initial"
+            maxlength="1"
+            placeholder="Enter one letter"
+        >
+
+        <div class="form-buttons">
+            <button class="cancel" id="cancel-contact">Cancel</button>
+            <button class="primary-btn" id="save-contact">Save Contact</button>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
